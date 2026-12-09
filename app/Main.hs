@@ -1,6 +1,8 @@
-module Main (main) where
+module Main
+  ( main
+  ) where
 
-import System.Environment
+import           System.Environment
 
 import qualified Day1
 import qualified Day2
@@ -12,22 +14,31 @@ parseArgs :: IO (Maybe Int)
 parseArgs = do
   args <- getArgs
   return (parse args)
-    where
-      parse [] = Nothing
-      parse [x] = Just $ read x
+  where
+    parse []  = Nothing
+    parse [x] = Just $ read x
 
 main :: IO ()
 main = do
   args <- parseArgs
   case args of
-    Just day -> mainFunctionOfDay day
+    Just day  -> mainFunctionOfDay day
     otherwise -> printAllAnswers
 
 placeholder :: Int -> IO ()
 placeholder day = putStrLn $ "Day " ++ (show day) ++ ":\n Not implemented"
 
 mainFunctions :: [IO ()]
-mainFunctions = [Day1.main, Day2.main, Day3.main, placeholder 4, Day5.main, placeholder 6, placeholder 7, Day8.main]
+mainFunctions =
+  [ Day1.main
+  , Day2.main
+  , Day3.main
+  , placeholder 4
+  , Day5.main
+  , placeholder 6
+  , placeholder 7
+  , Day8.main
+  ]
 
 mainFunctionOfDay :: Int -> IO ()
 mainFunctionOfDay = (!!) mainFunctions . pred
@@ -36,9 +47,9 @@ printAllAnswers :: IO ()
 printAllAnswers = do
   putStrLn "Day 1:"
   Day1.main
-  putStrLn"\nDay 2:"
+  putStrLn "\nDay 2:"
   Day2.main
-  putStrLn"\nDay 3:"
+  putStrLn "\nDay 3:"
   Day3.main
   putStrLn "\nDay 5:"
   Day5.main
