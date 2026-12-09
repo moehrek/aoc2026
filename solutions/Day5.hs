@@ -1,3 +1,6 @@
+module Day5 (main)
+where
+
 import Data.Char (digitToInt)
 import Numeric (showOct)
 import Control.Monad
@@ -37,8 +40,6 @@ input = [Multiply 8, Append 8, Octal, Divide 2, Multiply 9, Replace 1 9, Replace
 
 solvePart1 :: [Button] -> Int
 solvePart1 = sum . nub . map (listToInt . foldr applyButton [0]) . replicateM 3 
-
-solvePart3
 
 main :: IO ()
 main = do

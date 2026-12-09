@@ -1,3 +1,6 @@
+module Day3 (main)
+where
+
 import System.IO
 import Text.Read
 import Control.Monad
@@ -5,11 +8,9 @@ import Data.Maybe
 import Data.List
 
 main = do
-    handle <- openFile "input.txt" ReadMode
+    handle <- openFile "inputs/Day3" ReadMode
     contents <- hGetContents handle
-    print $ parseInput contents
     print $ solvePart1 contents
-    -- print $ solvePart2 contents
     hClose handle
 
 data CellValue = Tree | Empty deriving (Show, Eq)

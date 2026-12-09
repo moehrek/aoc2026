@@ -1,12 +1,14 @@
+module Day8 (main)
+where
+
 import System.IO
 import Text.Read
 import Control.Monad
 import Data.Maybe
 import Data.List
-import System.IO.Unsafe
 
 main = do
-    handle <- openFile "input.txt" ReadMode
+    handle <- openFile "inputs/Day8" ReadMode
     contents <- hGetContents handle
     print $ solvePart1 . parseInput $ contents
     hClose handle
