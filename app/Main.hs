@@ -8,6 +8,7 @@ import qualified Day1
 import qualified Day2
 import qualified Day3
 import qualified Day5
+import qualified Day7
 import qualified Day8
 
 parseArgs :: IO (Maybe Int)
@@ -36,7 +37,7 @@ mainFunctions =
   , placeholder 4
   , Day5.main
   , placeholder 6
-  , placeholder 7
+  , Day7.main
   , Day8.main
   ]
 
@@ -53,5 +54,7 @@ printAllAnswers = do
   Day3.main
   putStrLn "\nDay 5:"
   Day5.main
+  putStrLn "\nDay 7:"
+  Day7.main
   putStrLn "\nDay 8:"
   Day8.main

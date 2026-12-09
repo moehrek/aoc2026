@@ -1,8 +1,16 @@
 module Parser
   ( Parser
+  , charP
+  , stringP
+  , wordP
+  , intP
+  , notNull
+  , spanP
+  , runParser
   ) where
 
 import           Control.Applicative
+import           Data.Char
 import           Data.Tuple
 
 newtype Parser a = Parser
@@ -31,6 +39,26 @@ instance Alternative Parser where
 
 wordP :: Parser String
 wordP = spanP (/= ' ')
+
+prependP :: Parser a -> Parser [a] -> Parser [a]
+prependP p1 p2 = (:) <$> p1 <*> p2
+
+notNull :: Parser [a] -> Parser [a]
+notNull (Parser f) =
+  Parser
+    $ (\x ->
+         case x of
+           Just (rest, x:xs) -> Just (rest, x : xs)
+           _                 -> Nothing)
+        . f
+
+digitsP :: Parser String
+digitsP = notNull (spanP isDigit)
+
+intP :: Parser Int
+intP =
+  read
+    <$> (digitsP <|> (prependP (charP '-') digitsP) <|> ((charP '+') *> digitsP))
 
 spanP :: (Char -> Bool) -> Parser String
 spanP f =
