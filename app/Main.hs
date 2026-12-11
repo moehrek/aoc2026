@@ -5,6 +5,7 @@ module Main
 import           System.Environment
 
 import qualified Day1
+import qualified Day10
 import qualified Day2
 import qualified Day3
 import qualified Day5
@@ -39,6 +40,8 @@ mainFunctions =
   , placeholder 6
   , Day7.main
   , Day8.main
+  , placeholder 9
+  , Day10.main
   ]
 
 mainFunctionOfDay :: Int -> IO ()
@@ -58,3 +61,5 @@ printAllAnswers = do
   Day7.main
   putStrLn "\nDay 8:"
   Day8.main
+  putStrLn "\nDay 10:"
+  Day10.main
