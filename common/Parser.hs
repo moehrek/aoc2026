@@ -1,13 +1,4 @@
-module Parser
-  ( Parser
-  , charP
-  , stringP
-  , wordP
-  , intP
-  , notNull
-  , spanP
-  , runParser
-  ) where
+module Parser where
 
 import           Control.Applicative
 import           Data.Char
@@ -51,6 +42,9 @@ notNull (Parser f) =
            Just (rest, x:xs) -> Just (rest, x : xs)
            _                 -> Nothing)
         . f
+
+delimitedByP :: Parser a -> Parser b -> Parser [b]
+delimitedByP sep elem = (:) <$> elem <*> many (sep *> elem) <|> pure []
 
 digitsP :: Parser String
 digitsP = notNull (spanP isDigit)

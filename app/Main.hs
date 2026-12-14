@@ -6,6 +6,7 @@ import           System.Environment
 
 import qualified Day1
 import qualified Day10
+import qualified Day12_2015
 import qualified Day2
 import qualified Day3
 import qualified Day5
@@ -42,6 +43,9 @@ mainFunctions =
   , Day8.main
   , placeholder 9
   , Day10.main
+  , placeholder 11
+  , placeholder 12
+  , Day12_2015.main
   ]
 
 mainFunctionOfDay :: Int -> IO ()
